@@ -1,4 +1,4 @@
-"""Otel Otomasyon Sistemi icin renklendirilmis tkinter masaustu arayuzu."""
+"""Otel Otomasyon Sistemi icin tkinter masaustu arayuzu."""
 
 import tkinter as tk
 from tkinter import messagebox, ttk
@@ -18,22 +18,6 @@ from rezervasyon import (
     ucret_hesapla,
 )
 
-TEMA = {
-    "bg": "#0F172A",
-    "panel": "#1E293B",
-    "panel_alt": "#162032",
-    "fg": "#F8FAFC",
-    "muted": "#94A3B8",
-    "border": "#334155",
-    "accent": "#2563EB",
-    "accent_hover": "#1D4ED8",
-    "success": "#10B981",
-    "warning": "#F59E0B",
-    "danger": "#EF4444",
-    "row_alt": "#172236",
-    "secim": "#1E3A8A",
-}
-
 
 def baslangic_verisi_olustur():
     oda_listesi = [
@@ -44,20 +28,19 @@ def baslangic_verisi_olustur():
         Oda("202", GECERLI_ODA_TIPLERI[2], 3200),
         Oda("301", GECERLI_ODA_TIPLERI[3], 4500),
     ]
-    return oda_listesi, {}
+    rezervasyon_sozlugu = {}
+    return oda_listesi, rezervasyon_sozlugu
 
 
 class OtelArayuzUygulamasi:
     def __init__(self, pencere):
         self.pencere = pencere
         self.pencere.title("Otel Otomasyon Sistemi")
-        self.pencere.geometry("1100x700")
-        self.pencere.minsize(940, 600)
-        self.pencere.configure(bg=TEMA["bg"])
+        self.pencere.geometry("1080x680")
+        self.pencere.minsize(920, 580)
 
         self.oda_listesi, self.rezervasyon_sozlugu = baslangic_verisi_olustur()
 
-        self._stil_ayarla()
         self._ust_ozet_cubugu_olustur()
         self._sekmeleri_olustur()
         self._odalar_sekmesini_kur()
@@ -65,120 +48,26 @@ class OtelArayuzUygulamasi:
         self._rapor_sekmesini_kur()
         self._tum_verileri_yenile()
 
-    def _stil_ayarla(self):
-        stil = ttk.Style(self.pencere)
-        stil.theme_use("clam")
-
-        stil.configure(".", background=TEMA["bg"], foreground=TEMA["fg"], font=("Segoe UI", 10))
-        stil.configure("TFrame", background=TEMA["bg"])
-        stil.configure("Kart.TFrame", background=TEMA["panel"], relief="flat")
-        stil.configure(
-            "TLabelframe",
-            background=TEMA["panel"],
-            foreground="#93C5FD",
-            bordercolor=TEMA["border"],
-            borderwidth=1,
-        )
-        stil.configure(
-            "TLabelframe.Label",
-            background=TEMA["panel"],
-            foreground="#93C5FD",
-            font=("Segoe UI", 10, "bold"),
-        )
-        stil.configure("TLabel", background=TEMA["panel"], foreground=TEMA["fg"])
-        stil.configure("Ust.TLabel", background=TEMA["panel_alt"], foreground=TEMA["fg"])
-        stil.configure("Baslik.TLabel", background=TEMA["panel_alt"], foreground="#60A5FA", font=("Segoe UI", 15, "bold"))
-
-        stil.configure(
-            "TEntry",
-            fieldbackground=TEMA["panel_alt"],
-            foreground=TEMA["fg"],
-            insertcolor=TEMA["fg"],
-            bordercolor=TEMA["border"],
-        )
-        stil.configure(
-            "TCombobox",
-            fieldbackground=TEMA["panel_alt"],
-            foreground=TEMA["fg"],
-            selectbackground=TEMA["secim"],
-            selectforeground=TEMA["fg"],
-            bordercolor=TEMA["border"],
-        )
-        stil.map(
-            "TCombobox",
-            fieldbackground=[("readonly", TEMA["panel_alt"])],
-            foreground=[("readonly", TEMA["fg"])],
-        )
-
-        stil.configure(
-            "TButton",
-            background=TEMA["accent"],
-            foreground="#FFFFFF",
-            borderwidth=0,
-            padding=(10, 6),
-            font=("Segoe UI", 9, "bold"),
-        )
-        stil.map(
-            "TButton",
-            background=[("active", TEMA["accent_hover"]), ("pressed", "#1E40AF")],
-        )
-
-        stil.configure("Yesil.TButton", background="#059669", foreground="#FFFFFF")
-        stil.map("Yesil.TButton", background=[("active", "#047857")])
-
-        stil.configure("Turuncu.TButton", background="#D97706", foreground="#FFFFFF")
-        stil.map("Turuncu.TButton", background=[("active", "#B45309")])
-
-        stil.configure("Kirmizi.TButton", background="#DC2626", foreground="#FFFFFF")
-        stil.map("Kirmizi.TButton", background=[("active", "#B91C1C")])
-
-        stil.configure("TCheckbutton", background=TEMA["panel"], foreground=TEMA["fg"])
-        stil.map("TCheckbutton", background=[("active", TEMA["panel"])])
-
-        stil.configure("TNotebook", background=TEMA["bg"], borderwidth=0)
-        stil.configure(
-            "TNotebook.Tab",
-            background=TEMA["panel_alt"],
-            foreground=TEMA["muted"],
-            padding=(14, 8),
-            font=("Segoe UI", 10, "bold"),
-        )
-        stil.map(
-            "TNotebook.Tab",
-            background=[("selected", TEMA["accent"])],
-            foreground=[("selected", "#FFFFFF")],
-        )
-
-        stil.configure(
-            "Treeview",
-            background=TEMA["panel"],
-            foreground=TEMA["fg"],
-            fieldbackground=TEMA["panel"],
-            bordercolor=TEMA["border"],
-            rowheight=28,
-            font=("Segoe UI", 9),
-        )
-        stil.configure(
-            "Treeview.Heading",
-            background=TEMA["panel_alt"],
-            foreground="#93C5FD",
-            relief="flat",
-            font=("Segoe UI", 9, "bold"),
-        )
-        stil.map("Treeview", background=[("selected", TEMA["secim"])], foreground=[("selected", "#FFFFFF")])
-
     def _ust_ozet_cubugu_olustur(self):
-        ust_cerceve = tk.Frame(self.pencere, bg=TEMA["panel_alt"], padx=14, pady=10, highlightbackground=TEMA["border"], highlightthickness=1)
-        ust_cerceve.pack(fill="x", padx=12, pady=(12, 6))
+        ust_cerceve = ttk.Frame(self.pencere, padding=(12, 10))
+        ust_cerceve.pack(fill="x")
 
-        ttk.Label(ust_cerceve, text="OTEL OTOMASYON SISTEMI", style="Baslik.TLabel").pack(side="left")
+        ttk.Label(
+            ust_cerceve,
+            text="OTEL OTOMASYON SISTEMI",
+            font=("Segoe UI", 15, "bold"),
+        ).pack(side="left")
 
-        self.ozet_etiketi = ttk.Label(ust_cerceve, text="", style="Ust.TLabel", font=("Segoe UI", 10, "bold"))
+        self.ozet_etiketi = ttk.Label(
+            ust_cerceve,
+            text="",
+            font=("Segoe UI", 10),
+        )
         self.ozet_etiketi.pack(side="right")
 
     def _sekmeleri_olustur(self):
         self.sekmeler = ttk.Notebook(self.pencere)
-        self.sekmeler.pack(fill="both", expand=True, padx=12, pady=(4, 12))
+        self.sekmeler.pack(fill="both", expand=True, padx=12, pady=(0, 12))
 
         self.oda_sekmesi = ttk.Frame(self.sekmeler, padding=10)
         self.rez_sekmesi = ttk.Frame(self.sekmeler, padding=10)
@@ -193,11 +82,11 @@ class OtelArayuzUygulamasi:
         sol_panel = ttk.LabelFrame(self.oda_sekmesi, text="Yeni Oda Ekle / Ucret Guncelle", padding=12)
         sol_panel.pack(side="left", fill="y", padx=(0, 10))
 
-        ttk.Label(sol_panel, text="Oda Numarasi:").grid(row=0, column=0, sticky="w", pady=5)
+        ttk.Label(sol_panel, text="Oda Numarasi:").grid(row=0, column=0, sticky="w", pady=4)
         self.yeni_oda_no_var = tk.StringVar()
-        ttk.Entry(sol_panel, textvariable=self.yeni_oda_no_var, width=24).grid(row=0, column=1, pady=5)
+        ttk.Entry(sol_panel, textvariable=self.yeni_oda_no_var, width=24).grid(row=0, column=1, pady=4)
 
-        ttk.Label(sol_panel, text="Oda Tipi:").grid(row=1, column=0, sticky="w", pady=5)
+        ttk.Label(sol_panel, text="Oda Tipi:").grid(row=1, column=0, sticky="w", pady=4)
         self.yeni_oda_tip_var = tk.StringVar(value=GECERLI_ODA_TIPLERI[0])
         ttk.Combobox(
             sol_panel,
@@ -205,14 +94,14 @@ class OtelArayuzUygulamasi:
             values=GECERLI_ODA_TIPLERI,
             state="readonly",
             width=21,
-        ).grid(row=1, column=1, pady=5)
+        ).grid(row=1, column=1, pady=4)
 
-        ttk.Label(sol_panel, text="Gecelik Ucret (TL):").grid(row=2, column=0, sticky="w", pady=5)
+        ttk.Label(sol_panel, text="Gecelik Ucret (TL):").grid(row=2, column=0, sticky="w", pady=4)
         self.yeni_oda_ucret_var = tk.StringVar()
-        ttk.Entry(sol_panel, textvariable=self.yeni_oda_ucret_var, width=24).grid(row=2, column=1, pady=5)
+        ttk.Entry(sol_panel, textvariable=self.yeni_oda_ucret_var, width=24).grid(row=2, column=1, pady=4)
 
-        ttk.Button(sol_panel, text="Yeni Oda Ekle", style="Yesil.TButton", command=self.yeni_oda_ekle_olayi).grid(
-            row=3, column=0, columnspan=2, sticky="ew", pady=(12, 4)
+        ttk.Button(sol_panel, text="Yeni Oda Ekle", command=self.yeni_oda_ekle_olayi).grid(
+            row=3, column=0, columnspan=2, sticky="ew", pady=(10, 4)
         )
         ttk.Button(sol_panel, text="Secili / Girilen Odanin Ucretini Guncelle", command=self.ucret_guncelle_olayi).grid(
             row=4, column=0, columnspan=2, sticky="ew", pady=4
@@ -221,19 +110,20 @@ class OtelArayuzUygulamasi:
         sag_panel = ttk.Frame(self.oda_sekmesi)
         sag_panel.pack(side="right", fill="both", expand=True)
 
-        filtre_bar = ttk.LabelFrame(sag_panel, text="Filtreler", padding=8)
+        filtre_bar = ttk.Frame(sag_panel)
         filtre_bar.pack(fill="x", pady=(0, 8))
 
         ttk.Label(filtre_bar, text="Tip Filtresi:").pack(side="left", padx=(0, 4))
         self.filtre_tip_var = tk.StringVar(value="Tumu")
+        filtre_secenekleri = ["Tumu"] + GECERLI_ODA_TIPLERI
         filtre_combo = ttk.Combobox(
             filtre_bar,
             textvariable=self.filtre_tip_var,
-            values=["Tumu"] + GECERLI_ODA_TIPLERI,
+            values=filtre_secenekleri,
             state="readonly",
-            width=20,
+            width=22,
         )
-        filtre_combo.pack(side="left", padx=(0, 10))
+        filtre_combo.pack(side="left", padx=(0, 8))
         filtre_combo.bind("<<ComboboxSelected>>", lambda _e: self._odalari_tabloya_yaz())
 
         self.sadece_bos_var = tk.BooleanVar(value=False)
@@ -247,7 +137,7 @@ class OtelArayuzUygulamasi:
         ttk.Button(filtre_bar, text="Listeyi Yenile", command=self._odalari_tabloya_yaz).pack(side="right")
 
         sutunlar = ("oda_no", "oda_tipi", "ucret", "durum")
-        self.oda_tablosu = ttk.Treeview(sag_panel, columns=sutunlar, show="headings", height=17)
+        self.oda_tablosu = ttk.Treeview(sag_panel, columns=sutunlar, show="headings", height=18)
         self.oda_tablosu.heading("oda_no", text="Oda No")
         self.oda_tablosu.heading("oda_tipi", text="Oda Tipi")
         self.oda_tablosu.heading("ucret", text="Gecelik Ucret (TL)")
@@ -257,9 +147,6 @@ class OtelArayuzUygulamasi:
         self.oda_tablosu.column("oda_tipi", width=220, anchor="w")
         self.oda_tablosu.column("ucret", width=150, anchor="e")
         self.oda_tablosu.column("durum", width=120, anchor="center")
-
-        self.oda_tablosu.tag_configure("bos", foreground="#34D399")
-        self.oda_tablosu.tag_configure("dolu", foreground="#F87171")
 
         self.oda_tablosu.pack(fill="both", expand=True)
         self.oda_tablosu.bind("<<TreeviewSelect>>", self._oda_satir_secildi)
@@ -280,7 +167,9 @@ class OtelArayuzUygulamasi:
         temiz = metin.strip().replace(",", ".")
         try:
             deger = float(temiz)
-            return deger if deger > 0 else None
+            if deger <= 0:
+                return None
+            return deger
         except ValueError:
             return None
 
@@ -335,12 +224,10 @@ class OtelArayuzUygulamasi:
                 continue
             if secili_tip != "Tumu" and oda.oda_tipi != secili_tip:
                 continue
-            etiket = "dolu" if oda.dolu_mu else "bos"
             self.oda_tablosu.insert(
                 "",
                 "end",
                 values=(oda.oda_no, oda.oda_tipi, f"{oda.gecelik_ucret:.2f}", oda.durum_metni()),
-                tags=(etiket,),
             )
 
     # ---------------- REZERVASYON SEKMESI ----------------
@@ -363,7 +250,7 @@ class OtelArayuzUygulamasi:
         self.checkin_gece_var = tk.StringVar(value="1")
         ttk.Entry(checkin_kutu, textvariable=self.checkin_gece_var, width=24).grid(row=2, column=1, pady=3)
 
-        ttk.Button(checkin_kutu, text="Check-in Yap", style="Yesil.TButton", command=self.checkin_olayi).grid(
+        ttk.Button(checkin_kutu, text="Check-in Yap", command=self.checkin_olayi).grid(
             row=3, column=0, columnspan=2, sticky="ew", pady=(8, 0)
         )
 
@@ -380,17 +267,11 @@ class OtelArayuzUygulamasi:
 
         buton_satir = ttk.Frame(islem_kutu)
         buton_satir.grid(row=2, column=0, columnspan=2, sticky="ew", pady=(8, 0))
-        ttk.Button(buton_satir, text="Check-out Yap", style="Turuncu.TButton", command=self.checkout_olayi).pack(
-            side="left", expand=True, fill="x", padx=(0, 3)
-        )
-        ttk.Button(buton_satir, text="Sure Uzat", command=self.sure_uzat_olayi).pack(
-            side="left", expand=True, fill="x", padx=3
-        )
-        ttk.Button(buton_satir, text="Secili Rez. Iptal", style="Kirmizi.TButton", command=self.iptal_olayi).pack(
-            side="left", expand=True, fill="x", padx=(3, 0)
-        )
+        ttk.Button(buton_satir, text="Check-out Yap", command=self.checkout_olayi).pack(side="left", expand=True, fill="x", padx=(0, 3))
+        ttk.Button(buton_satir, text="Sure Uzat", command=self.sure_uzat_olayi).pack(side="left", expand=True, fill="x", padx=3)
+        ttk.Button(buton_satir, text="Secili Rez. Iptal", command=self.iptal_olayi).pack(side="left", expand=True, fill="x", padx=(3, 0))
 
-        arama_satir = ttk.LabelFrame(self.rez_sekmesi, text="Rezervasyon Arama ve Filtre", padding=8)
+        arama_satir = ttk.Frame(self.rez_sekmesi)
         arama_satir.pack(fill="x", pady=(0, 6))
 
         ttk.Label(arama_satir, text="Musteri Ara:").pack(side="left", padx=(0, 4))
@@ -408,7 +289,7 @@ class OtelArayuzUygulamasi:
         ).pack(side="left", padx=(6, 0))
 
         rez_sutunlar = ("rez_no", "musteri", "oda_no", "gece", "tutar", "durum")
-        self.rez_tablosu = ttk.Treeview(self.rez_sekmesi, columns=rez_sutunlar, show="headings", height=11)
+        self.rez_tablosu = ttk.Treeview(self.rez_sekmesi, columns=rez_sutunlar, show="headings", height=12)
         self.rez_tablosu.heading("rez_no", text="Rez No")
         self.rez_tablosu.heading("musteri", text="Musteri Adi")
         self.rez_tablosu.heading("oda_no", text="Oda No")
@@ -422,10 +303,6 @@ class OtelArayuzUygulamasi:
         self.rez_tablosu.column("gece", width=80, anchor="center")
         self.rez_tablosu.column("tutar", width=140, anchor="e")
         self.rez_tablosu.column("durum", width=130, anchor="center")
-
-        self.rez_tablosu.tag_configure("Aktif", foreground="#34D399")
-        self.rez_tablosu.tag_configure("Cikis Yapildi", foreground="#93C5FD")
-        self.rez_tablosu.tag_configure("Iptal Edildi", foreground="#F87171")
 
         self.rez_tablosu.pack(fill="both", expand=True)
 
@@ -496,7 +373,8 @@ class OtelArayuzUygulamasi:
             messagebox.showwarning("Hatali Giris", "Ek gece sayisi 0'dan buyuk tam sayi olmalidir.")
             return
 
-        if not konaklama_suresi_uzat(self.oda_listesi, self.rezervasyon_sozlugu, oda.oda_no, ek_gece):
+        basarili = konaklama_suresi_uzat(self.oda_listesi, self.rezervasyon_sozlugu, oda.oda_no, ek_gece)
+        if not basarili:
             messagebox.showwarning("Islem Yapilamadi", f"Oda {oda.oda_no} icin aktif rezervasyon bulunamadi.")
             return
 
@@ -511,7 +389,8 @@ class OtelArayuzUygulamasi:
 
         degerler = self.rez_tablosu.item(secili[0], "values")
         rez_no = int(degerler[0])
-        if not messagebox.askyesno("Iptal Onayi", f"#{rez_no} nolu rezervasyonu iptal etmek istiyor musunuz?"):
+        onay = messagebox.askyesno("Iptal Onayi", f"#{rez_no} nolu rezervasyonu iptal etmek istiyor musunuz?")
+        if not onay:
             return
 
         if rezervasyon_iptal_et(self.oda_listesi, self.rezervasyon_sozlugu, rez_no):
@@ -543,7 +422,6 @@ class OtelArayuzUygulamasi:
                     f"{rez.toplam_tutar:.2f}",
                     rez.durum,
                 ),
-                tags=(rez.durum,),
             )
 
     # ---------------- RAPOR SEKMESI ----------------
@@ -551,20 +429,7 @@ class OtelArayuzUygulamasi:
         kart = ttk.LabelFrame(self.rapor_sekmesi, text="Gunluk Doluluk ve Ciro Ozeti", padding=16)
         kart.pack(fill="both", expand=True)
 
-        self.rapor_metni = tk.Text(
-            kart,
-            height=16,
-            font=("Consolas", 11),
-            state="disabled",
-            bg=TEMA["panel_alt"],
-            fg="#E2E8F0",
-            insertbackground=TEMA["fg"],
-            relief="flat",
-            padx=14,
-            pady=12,
-            highlightbackground=TEMA["border"],
-            highlightthickness=1,
-        )
+        self.rapor_metni = tk.Text(kart, height=16, font=("Consolas", 11), state="disabled")
         self.rapor_metni.pack(fill="both", expand=True, pady=(0, 10))
 
         ttk.Button(kart, text="Raporu Guncelle", command=self._raporu_guncelle).pack(anchor="e")
@@ -575,7 +440,9 @@ class OtelArayuzUygulamasi:
         bos_oda = toplam_oda - dolu_oda
         doluluk_orani = round((dolu_oda / toplam_oda) * 100, 1) if toplam_oda > 0 else 0.0
 
-        toplam_ciro, aktif_sayisi, cikis_sayisi, iptal_sayisi = gelir_ozeti_hesapla(self.rezervasyon_sozlugu)
+        toplam_ciro, aktif_sayisi, cikis_sayisi, iptal_sayisi = gelir_ozeti_hesapla(
+            self.rezervasyon_sozlugu
+        )
 
         self.ozet_etiketi.config(
             text=f"Toplam Oda: {toplam_oda} | Bos: {bos_oda} | Dolu: {dolu_oda} | Doluluk: %{doluluk_orani} | Ciro: {toplam_ciro:.2f} TL"
